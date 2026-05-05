@@ -1,12 +1,12 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Admin - Clients | Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
 </head>
 <body>
@@ -22,12 +22,12 @@
             <li class="nav-item"><a class="nav-link active" href="/admin/clients"><i class="bi bi-people me-2"></i>Clients</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/commandes"><i class="bi bi-bag-check me-2"></i>Commandes</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/catalogue"><i class="bi bi-grid me-2"></i>Catalogue</a></li>
-            <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>Catégories</a></li>
+            <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>CatÃ©gories</a></li>
         </ul>
     </div>
     <div class="admin-content-modern flex-grow-1">
         <h2 class="mb-4 fw-bold">Clients</h2>
-        <p class="text-muted">Liste des clients inscrits et dernière visite sur le site.</p>
+        <p class="text-muted">Liste des clients inscrits et derniÃ¨re visite sur le site.</p>
         <div class="admin-card-modern">
             <div class="card-body">
                 <div class="table-responsive">
@@ -37,7 +37,7 @@
                             <th>ID</th>
                             <th>Nom</th>
                             <th>Email</th>
-                            <th>Dernière visite</th>
+                            <th>DerniÃ¨re visite</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -52,7 +52,7 @@
                                         <c:when test="${lastVisit != null}">
                                             ${lastVisit}
                                         </c:when>
-                                        <c:otherwise><span class="text-muted">—</span></c:otherwise>
+                                        <c:otherwise><span class="text-muted">â€”</span></c:otherwise>
                                     </c:choose>
                                 </td>
                             </tr>
@@ -67,6 +67,7 @@
         </div>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

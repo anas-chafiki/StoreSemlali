@@ -6,8 +6,8 @@
 <head>
     <title>Notifications</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>.notif-unread { border-left: 4px solid var(--store-primary); }</style>
 </head>
@@ -27,11 +27,12 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <h2 class="mb-0 fw-bold"><i class="bi bi-bell me-2"></i>Notifications</h2>
-        <a href="/home" class="btn btn-modern-outline">← Retour à l&apos;accueil</a>
+        <a href="/home" class="btn btn-modern-outline">â† Retour Ã  l&apos;accueil</a>
     </div>
 
     <c:if test="${not empty notifications}">
         <form method="post" action="/notifications/read-all" class="mb-3">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <button type="submit" class="btn btn-sm btn-outline-primary">Tout marquer comme lu</button>
         </form>
     </c:if>
@@ -43,19 +44,20 @@
                     <h6 class="mb-1">
                         <c:choose>
                             <c:when test="${n.type == 'ACCEPTEE'}">
-                                <span class="badge bg-success me-2">Acceptée</span>
+                                <span class="badge bg-success me-2">AcceptÃ©e</span>
                             </c:when>
                             <c:otherwise>
-                                <span class="badge bg-danger me-2">Refusée</span>
+                                <span class="badge bg-danger me-2">RefusÃ©e</span>
                             </c:otherwise>
                         </c:choose>
                         Commande #${n.reservation.id}
                     </h6>
-                    <small>${n.createdAt}</small>
+                    <small><fmt:formatDate value="${n.createdAt}" pattern="dd/MM/yyyy HH:mm"/></small>
                 </div>
                 <p class="mb-2">${n.message}</p>
                 <c:if test="${not n.read}">
                     <form method="post" action="/notifications/read" class="d-inline">
+                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                         <input type="hidden" name="id" value="${n.id}">
                         <button type="submit" class="btn btn-sm btn-outline-secondary">Marquer comme lu</button>
                     </form>
@@ -68,10 +70,11 @@
         <div class="text-center text-muted py-5">
             <i class="bi bi-bell" style="font-size:3rem;"></i>
             <p class="mt-2">Aucune notification.</p>
-            <p class="small">Vous verrez ici les réponses du responsable à vos demandes de réservation.</p>
+            <p class="small">Vous verrez ici les rÃ©ponses du responsable Ã  vos demandes de rÃ©servation.</p>
         </div>
     </c:if>
 </div>
 
 </body>
 </html>
+

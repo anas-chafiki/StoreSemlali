@@ -5,9 +5,8 @@
 <head>
     <title>Inscription - Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
 </head>
 <body class="auth-page">
@@ -25,17 +24,18 @@
             <img src="<c:url value='/image/logo.jpeg'/>" alt="Store Semlali" onerror="this.style.display='none'">
             <div class="auth-logo-text">
                 <div>Store Semlali</div>
-                <small>Boutique de vêtements</small>
+                <small>Boutique de vÃªtements</small>
             </div>
         </div>
         <h3>Inscription</h3>
-        <p class="text-muted small mb-4">Créez un compte pour commander et suivre vos achats.</p>
+        <p class="text-muted small mb-4">CrÃ©ez un compte pour commander et suivre vos achats.</p>
 
         <c:if test="${not empty error}">
             <div class="alert alert-danger py-2">${error}</div>
         </c:if>
 
         <form method="post" action="/signup">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <div class="mb-3">
                 <label class="form-label">Nom complet</label>
                 <div class="input-group">
@@ -56,7 +56,7 @@
                     <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-lock"></i></span>
                     <input type="password" class="form-control border-start-0" name="password" placeholder="Mot de passe" required>
                 </div>
-                <div class="form-text small text-muted">Au moins 6 caractères recommandés.</div>
+                <div class="form-text small text-muted">Au moins 6 caractÃ¨res recommandÃ©s.</div>
             </div>
             <div class="mb-3">
                 <label class="form-label">Confirmer le mot de passe</label>
@@ -65,15 +65,16 @@
                     <input type="password" class="form-control border-start-0" name="confirmPassword" placeholder="Confirmez le mot de passe" required>
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary w-100">Créer mon compte</button>
+            <button type="submit" class="btn btn-primary w-100">CrÃ©er mon compte</button>
         </form>
 
         <p class="auth-footer-text mb-0 mt-4">
-            Déjà un compte ? <a href="/login">Se connecter</a>
+            DÃ©jÃ  un compte ? <a href="/login">Se connecter</a>
         </p>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

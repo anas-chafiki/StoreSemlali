@@ -6,8 +6,8 @@
 <head>
     <title>Admin - Catalogue | Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>.table img { width:60px; height:45px; object-fit:cover; border-radius:8px; }</style>
 </head>
@@ -24,7 +24,7 @@
             <li class="nav-item"><a class="nav-link" href="/admin/clients"><i class="bi bi-people me-2"></i>Clients</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/commandes"><i class="bi bi-bag-check me-2"></i>Commandes</a></li>
             <li class="nav-item"><a class="nav-link active" href="/admin/catalogue"><i class="bi bi-grid me-2"></i>Catalogue</a></li>
-            <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>Catégories</a></li>
+            <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>CatÃ©gories</a></li>
         </ul>
     </div>
     <div class="admin-content-modern flex-grow-1">
@@ -33,7 +33,7 @@
             <div class="alert alert-warning">Au moins 1 image est requise pour un produit.</div>
         </c:if>
 
-        <p class="mb-3"><a href="/admin/categories" class="btn btn-outline-success"><i class="bi bi-folder2 me-1"></i>Gérer les catégories</a> (ajouter, modifier, supprimer, image)</p>
+        <p class="mb-3"><a href="/admin/categories" class="btn btn-outline-success"><i class="bi bi-folder2 me-1"></i>GÃ©rer les catÃ©gories</a> (ajouter, modifier, supprimer, image)</p>
 
         <!-- Un seul formulaire : images par URL ou par fichier -->
         <div class="admin-card-modern mb-4">
@@ -41,18 +41,19 @@
                 <h5 class="card-title mb-3"><i class="bi bi-plus-circle me-2 text-primary"></i>Ajouter un produit</h5>
                 <p class="small text-muted mb-3">Pour chaque image : indiquez une <strong>URL</strong> (ex. https://...) <strong>ou</strong> choisissez un <strong>fichier</strong>. Au moins l'image 1 est obligatoire.</p>
                 <form id="formAddProduit" action="/admin/produit/add-by-url" method="post" class="row g-3">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                     <div class="col-md-2"><label class="form-label small">Nom</label><input type="text" name="name" class="form-control" required></div>
                     <div class="col-md-2"><label class="form-label small">Prix (DH)</label><input type="number" name="price" step="0.01" class="form-control" required></div>
-                    <div class="col-md-2"><label class="form-label small">Catégorie</label>
+                    <div class="col-md-2"><label class="form-label small">CatÃ©gorie</label>
                         <select name="categorieId" class="form-select">
-                            <option value="">— Aucune —</option>
+                            <option value="">â€” Aucune â€”</option>
                             <c:forEach items="${categories}" var="c"><option value="${c.id}">${c.name}</option></c:forEach>
                         </select>
                     </div>
                     <div class="col-md-2"><label class="form-label small">Tailles</label><input type="text" name="taillesDisponibles" class="form-control" placeholder="S,M,L,XL"></div>
                     <div class="col-md-4"><label class="form-label small">Description</label><input type="text" name="description" class="form-control"></div>
                     <div class="col-12">
-                        <label class="form-label small">Images (1 à 4) — URL ou fichier</label>
+                        <label class="form-label small">Images (1 Ã  4) â€” URL ou fichier</label>
                         <div class="row g-3">
                             <div class="col-md-6 col-lg-3">
                                 <label class="form-label small text-muted">Image 1 *</label>
@@ -94,7 +95,7 @@
                             <th>Image</th>
                             <th>Nom</th>
                             <th>Prix</th>
-                            <th>Catégorie</th>
+                            <th>CatÃ©gorie</th>
                             <th>Tailles</th>
                             <th>Visible</th>
                             <th>Action</th>
@@ -111,6 +112,7 @@
                                 <td>${p.taillesDisponibles}</td>
                                 <td>
                                     <form action="/admin/produit/toggle-visibility" method="post" class="d-inline">
+                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                         <input type="hidden" name="id" value="${p.id}">
                                         <c:choose>
                                             <c:when test="${p.visible}">
@@ -118,7 +120,7 @@
                                                 <button type="submit" class="btn btn-sm btn-outline-warning">Masquer</button>
                                             </c:when>
                                             <c:otherwise>
-                                                <span class="badge bg-secondary">Masqué</span>
+                                                <span class="badge bg-secondary">MasquÃ©</span>
                                                 <button type="submit" class="btn btn-sm btn-outline-success">Afficher</button>
                                             </c:otherwise>
                                         </c:choose>
@@ -127,6 +129,7 @@
                                 <td>
                                     <a href="/admin/produit/edit?id=${p.id}" class="btn btn-sm btn-outline-primary me-1">Modifier</a>
                                     <form action="/admin/produit/delete" method="post" class="d-inline" onsubmit="return confirm('Supprimer ce produit ?');">
+                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                         <input type="hidden" name="id" value="${p.id}">
                                         <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
                                     </form>
@@ -188,6 +191,7 @@
     });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

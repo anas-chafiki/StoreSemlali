@@ -5,8 +5,8 @@
 <head>
     <title>Mes Commandes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>
         .orders-title-modern { position: relative; display: inline-block; }
@@ -36,7 +36,7 @@
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;">${notificationCount > 99 ? '99+' : notificationCount}</span>
                 </c:if>
             </a>
-            <a href="/home" class="btn btn-sm btn-outline-secondary">← Retour au catalogue</a>
+            <a href="/home" class="btn btn-sm btn-outline-secondary">â† Retour au catalogue</a>
         </div>
     </div>
 
@@ -44,7 +44,7 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
                 <h5 class="mb-1">Votre panier</h5>
-                <small class="text-muted">Modifiez les quantités avant de valider la commande.</small>
+                <small class="text-muted">Modifiez les quantitÃ©s avant de valider la commande.</small>
             </div>
         </div>
 
@@ -54,7 +54,7 @@
                 <tr>
                     <th>ID</th>
                     <th>Article</th>
-                    <th>Quantité</th>
+                    <th>QuantitÃ©</th>
                     <th>Prix unitaire</th>
                     <th>Total ligne</th>
                     <th>Action</th>
@@ -67,6 +67,7 @@
                         <td>${commande.produitName}</td>
                         <td style="max-width: 120px;">
                             <form method="post" action="/commandes/update" class="d-flex">
+                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                 <input type="hidden" name="id" value="${commande.id}">
                                 <input type="number" name="quantite" min="1" class="form-control form-control-sm me-2"
                                        value="${commande.quantity}">
@@ -77,6 +78,7 @@
                         <td>${commande.total} DH</td>
                         <td>
                             <form method="post" action="/commandes/delete">
+                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                 <input type="hidden" name="id" value="${commande.id}">
                                 <button class="btn btn-outline-danger btn-sm">Supprimer</button>
                             </form>

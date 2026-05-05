@@ -3,10 +3,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin - Catégories | Store Semlali</title>
+    <title>Admin - CatÃ©gories | Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>.cat-img { width:80px; height:80px; object-fit:cover; border-radius:10px; background:#e2e8f0; }</style>
 </head>
@@ -23,17 +23,18 @@
             <li class="nav-item"><a class="nav-link" href="/admin/clients"><i class="bi bi-people me-2"></i>Clients</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/commandes"><i class="bi bi-bag-check me-2"></i>Commandes</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/catalogue"><i class="bi bi-grid me-2"></i>Catalogue</a></li>
-            <li class="nav-item"><a class="nav-link active" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>Catégories</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>CatÃ©gories</a></li>
         </ul>
     </div>
     <div class="admin-content-modern flex-grow-1">
-        <h2 class="mb-4 fw-bold">Gestion des catégories</h2>
+        <h2 class="mb-4 fw-bold">Gestion des catÃ©gories</h2>
 
-        <!-- Ajouter une catégorie -->
+        <!-- Ajouter une catÃ©gorie -->
         <div class="admin-card-modern mb-4">
             <div class="card-body">
-                <h5 class="card-title mb-3"><i class="bi bi-folder-plus me-2 text-success"></i>Ajouter une catégorie</h5>
+                <h5 class="card-title mb-3"><i class="bi bi-folder-plus me-2 text-success"></i>Ajouter une catÃ©gorie</h5>
                 <form action="/admin/categorie/add" method="post" enctype="multipart/form-data" class="row g-3 align-items-end">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                     <div class="col-md-3">
                         <label class="form-label small mb-0">Nom</label>
                         <input type="text" name="name" class="form-control" placeholder="ex: Pantalon, T-shirt" required>
@@ -53,10 +54,10 @@
             </div>
         </div>
 
-        <!-- Liste des catégories -->
+        <!-- Liste des catÃ©gories -->
         <div class="admin-card-modern">
             <div class="card-body">
-                <h5 class="card-title mb-3"><i class="bi bi-folder2 me-2"></i>Catégories</h5>
+                <h5 class="card-title mb-3"><i class="bi bi-folder2 me-2"></i>CatÃ©gories</h5>
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0 admin-table-modern">
                         <thead>
@@ -83,7 +84,8 @@
                                     <td><strong>${cat.name}</strong></td>
                                     <td class="text-end">
                                         <a href="/admin/categorie/edit?id=${cat.id}" class="btn btn-sm btn-outline-primary me-1">Modifier</a>
-                                        <form action="/admin/categorie/delete" method="post" class="d-inline" onsubmit="return confirm('ATTENTION : Supprimer cette catégorie ?\n\nTous les produits liés à cette catégorie seront également supprimés de la table des produits (et leurs avis). Cette action est irréversible.');">
+                                        <form action="/admin/categorie/delete" method="post" class="d-inline" onsubmit="return confirm('ATTENTION : Supprimer cette catÃ©gorie ?\n\nTous les produits liÃ©s Ã  cette catÃ©gorie seront Ã©galement supprimÃ©s de la table des produits (et leurs avis). Cette action est irrÃ©versible.');">
+                                            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                                             <input type="hidden" name="id" value="${cat.id}">
                                             <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
                                         </form>
@@ -94,12 +96,13 @@
                     </table>
                 </div>
                 <c:if test="${empty categories}">
-                    <p class="text-muted mb-0 mt-3">Aucune catégorie. Ajoutez-en une ci-dessus.</p>
+                    <p class="text-muted mb-0 mt-3">Aucune catÃ©gorie. Ajoutez-en une ci-dessus.</p>
                 </c:if>
             </div>
         </div>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

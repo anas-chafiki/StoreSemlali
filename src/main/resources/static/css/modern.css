@@ -1,4 +1,4 @@
-/* Store Semlali - Design system moderne */
+﻿/* Store Semlali - Design system moderne */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -195,7 +195,7 @@ body {
     transform: scale(1.06);
 }
 
-/* ----- Catégorie (accueil) ----- */
+/* ----- CatÃ©gorie (accueil) ----- */
 .cat-card-modern {
     display: block; text-decoration: none; color: inherit; height: 100%;
     background: var(--store-card); border-radius: var(--radius-lg);
@@ -226,7 +226,7 @@ body {
     bottom: -8px; width: 48px; height: 4px; border-radius: 2px; background: var(--store-primary);
 }
 
-/* Sections avec arrière-plan image très léger (Nouveautés / Catégories) */
+/* Sections avec arriÃ¨re-plan image trÃ¨s lÃ©ger (NouveautÃ©s / CatÃ©gories) */
 .section-with-bg {
     position: relative;
     z-index: 1;
@@ -274,7 +274,7 @@ body {
     overflow: hidden;
     background:
         linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(14,165,233,0.35) 100%),
-        url("https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?auto=format&fit=crop&w=1600&q=80")
+        url("/images/backgrounds/hero-main.jpg")
         center/cover no-repeat;
 }
 .hero-modern .hero-badge {
@@ -454,7 +454,7 @@ body {
     z-index: -1;
     background:
         linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(14,165,233,0.35) 100%),
-        url("https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=70")
+        url("/images/backgrounds/auth-main.jpg")
         center/cover no-repeat;
 }
 .auth-nav-modern { position: fixed; top: 0; left: 0; right: 0; background: var(--store-dark); padding: 0.75rem 1rem; z-index: 1030; box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
@@ -485,14 +485,14 @@ body {
         display: none; /* cacher la version desktop */
     }
     .navbar-modern .navbar-icons {
-        display: none; /* cacher les icônes desktop */
+        display: none; /* cacher les icÃ´nes desktop */
     }
     .navbar-modern .navbar-nav .nav-link {
         padding-inline: 0.75rem !important;
         margin-bottom: 0.25rem;
     }
 
-    /* zone recherche + icônes pour mobile */
+    /* zone recherche + icÃ´nes pour mobile */
     .navbar-search-mobile {
         width: 100%;
         border-radius: 999px;
@@ -534,7 +534,7 @@ body {
     .admin-layout { flex-direction: column; }
 }
 
-/* Mobile très petit écran */
+/* Mobile trÃ¨s petit Ã©cran */
 @media (max-width: 575.98px) {
     body {
         font-size: 15px;
@@ -560,7 +560,7 @@ body {
         font-size: 1.4rem;
     }
 
-    /* cartes catégories / produits plein écran avec image moins haute */
+    /* cartes catÃ©gories / produits plein Ã©cran avec image moins haute */
     .cat-card-modern .cat-card-img {
         height: 220px;
     }
@@ -575,3 +575,4 @@ body {
         padding: 1.25rem;
     }
 }
+

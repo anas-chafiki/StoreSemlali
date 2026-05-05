@@ -90,9 +90,9 @@ public class AuthentifController {
         return "redirect:/login";
     }
 
-    @GetMapping("/logout")
+    @PostMapping("/logout")
     public String logout(HttpSession session) {
-        log.info("GET /logout — déconnexion");
+        log.info("POST /logout — déconnexion");
         session.invalidate();
         return "redirect:/home";
     }

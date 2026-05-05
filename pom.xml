@@ -62,6 +62,12 @@
 			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 
+		<!-- Security (CSRF protection + security filter chain) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
 		<!-- Mail (notification admin réservation) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

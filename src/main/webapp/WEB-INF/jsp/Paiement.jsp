@@ -3,7 +3,7 @@
 <head>
     <title>Paiement</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>
         .payment-title-modern { position: relative; display: inline-block; }
@@ -18,9 +18,10 @@
     <div class="admin-card-modern card p-4">
 
         <form action="/paiement/cmi" method="post">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 
             <div class="alert alert-warning mb-4">
-                Livraison disponible <strong>uniquement à Marrakech</strong>. Pour fixer la date et l&apos;heure de livraison,
+                Livraison disponible <strong>uniquement Ã  Marrakech</strong>. Pour fixer la date et l&apos;heure de livraison,
                 merci de nous contacter sur WhatsApp au
                 <a href="https://wa.me/212634801200" target="_blank" class="link-dark">
                     +212 6 34 80 12 00
@@ -38,22 +39,22 @@
             </div>
 
             <div class="mb-3">
-                <label>Téléphone</label>
+                <label>TÃ©lÃ©phone</label>
                 <input type="text" class="form-control" placeholder="+212 6 XX XX XX XX">
             </div>
 
             <div class="form-check mb-4">
                 <input class="form-check-input" type="checkbox" id="onlyMarrakech" required>
                 <label class="form-check-label" for="onlyMarrakech">
-                    Je confirme que l&apos;adresse de livraison se trouve à <strong>Marrakech</strong>.
+                    Je confirme que l&apos;adresse de livraison se trouve Ã  <strong>Marrakech</strong>.
                 </label>
             </div>
 
             <div class="mb-3">
-                <label>Méthode de paiement</label>
+                <label>MÃ©thode de paiement</label>
                 <select class="form-control">
-                    <option>Cash à la livraison</option>
-                    <option>Carte bancaire (site sécurisé)</option>
+                    <option>Cash Ã  la livraison</option>
+                    <option>Carte bancaire (site sÃ©curisÃ©)</option>
                     <option>PayPal</option>
                 </select>
             </div>
@@ -61,9 +62,9 @@
             <h4>Total : ${total} DH</h4>
 
             <div class="alert alert-info mt-3 official-payment">
-                <strong>Paiement sécurisé par carte</strong><br>
-                Pour régler votre commande par carte bancaire sur un site officiel sécurisé (CMI / banque), cliquez sur le bouton ci‑dessous.&nbsp;
-                Le montant total de votre commande sera transmis à la plateforme de paiement.
+                <strong>Paiement sÃ©curisÃ© par carte</strong><br>
+                Pour rÃ©gler votre commande par carte bancaire sur un site officiel sÃ©curisÃ© (CMI / banque), cliquez sur le bouton ciâ€‘dessous.&nbsp;
+                Le montant total de votre commande sera transmis Ã  la plateforme de paiement.
                 <br>
                 <button type="submit" class="btn btn-modern w-100 mt-3">
                     Continuer vers le paiement par carte (${total} DH)

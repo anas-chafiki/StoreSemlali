@@ -5,9 +5,8 @@
 <head>
     <title>Connexion - Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
 </head>
 <body class="auth-page">
@@ -25,17 +24,18 @@
             <img src="<c:url value='/image/logo.jpeg'/>" alt="Store Semlali" onerror="this.style.display='none'">
             <div class="auth-logo-text">
                 <div>Store Semlali</div>
-                <small>Boutique de vêtements</small>
+                <small>Boutique de vÃªtements</small>
             </div>
         </div>
         <h3>Connexion</h3>
-        <p class="text-muted small mb-4">Accédez à votre compte pour commander et suivre vos achats.</p>
+        <p class="text-muted small mb-4">AccÃ©dez Ã  votre compte pour commander et suivre vos achats.</p>
 
         <c:if test="${not empty error}">
             <div class="alert alert-danger py-2">${error}</div>
         </c:if>
 
         <form method="post" action="/login">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <div class="mb-3">
                 <label class="form-label">Email</label>
                 <div class="input-group">
@@ -59,11 +59,12 @@
         </form>
 
         <p class="auth-footer-text mb-0 mt-4">
-            Pas encore de compte ? <a href="/signup">Créer un compte</a>
+            Pas encore de compte ? <a href="/signup">CrÃ©er un compte</a>
         </p>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

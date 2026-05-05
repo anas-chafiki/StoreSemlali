@@ -3,11 +3,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Store Semlali - Vêtements</title>
+    <title>Store Semlali - VÃªtements</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
 </head>
 <body>
@@ -24,8 +23,8 @@
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav mx-auto align-items-lg-center text-center text-lg-start">
                 <li class="nav-item"><a class="nav-link active" href="/home">Accueil</a></li>
-                <li class="nav-item"><a class="nav-link" href="#nouveautes">NOUVEAUTÉ</a></li>
-                <li class="nav-item"><a class="nav-link" href="#categories">PAR PIÈCE</a></li>
+                <li class="nav-item"><a class="nav-link" href="#nouveautes">NOUVEAUTÃ‰</a></li>
+                <li class="nav-item"><a class="nav-link" href="#categories">PAR PIÃˆCE</a></li>
             </ul>
             <!-- Bloc recherche / panier pour mobile -->
             <div class="d-lg-none w-100 mt-3">
@@ -75,7 +74,12 @@
                             </a>
                         </li>
                         <li class="nav-item ms-lg-3"><span class="nav-link disabled text-white-50">${user.fullname}</span></li>
-                        <li class="nav-item ms-lg-2"><a class="btn btn-sm btn-outline-warning" href="/logout">Se déconnecter</a></li>
+                        <li class="nav-item ms-lg-2">
+                            <form method="post" action="/logout" class="d-inline">
+                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                <button type="submit" class="btn btn-sm btn-outline-warning">Se dÃ©connecter</button>
+                            </form>
+                        </li>
                     </c:when>
                     <c:otherwise>
                         <li class="nav-item ms-lg-3"><a class="btn btn-sm btn-outline-light" href="/login">Se connecter</a></li>
@@ -91,21 +95,21 @@
         <div class="carousel-item active">
             <section class="hero-modern animate-fade-in is-visible" style="background-image:
                     linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(14,165,233,0.35) 100%),
-                    url('https://images.unsplash.com/photo-1649433911119-7cf48b3e8f50?auto=format&fit=crop&w=1600&q=80');">
+                    url('/images/backgrounds/slide-one.jpg');">
                 <div class="container py-5">
                     <div class="row align-items-center">
                         <div class="col-lg-6">
                             <div class="hero-content" style="max-width:560px;">
-                                <div class="hero-badge"><i class="bi bi-shop"></i> <span>Boutique de vêtements</span></div>
-                                <h1>Mode et style à votre portée</h1>
-                                <p class="hero-desc">Choisissez une catégorie pour découvrir nos articles. Qualité et prix doux.</p>
+                                <div class="hero-badge"><i class="bi bi-shop"></i> <span>Boutique de vÃªtements</span></div>
+                                <h1>Mode et style Ã  votre portÃ©e</h1>
+                                <p class="hero-desc">Choisissez une catÃ©gorie pour dÃ©couvrir nos articles. QualitÃ© et prix doux.</p>
                                 <div class="mt-4 d-flex flex-wrap gap-3">
-                                    <a href="#categories" class="btn btn-modern text-white">Voir les catégories</a>
+                                    <a href="#categories" class="btn btn-modern text-white">Voir les catÃ©gories</a>
                                     <a href="/commandes" class="btn btn-outline-light">Mon panier</a>
                                 </div>
                                 <div class="hero-meta-modern">
                                     <span><i class="bi bi-truck me-1"></i>Livraison disponible</span>
-                                    <span><i class="bi bi-credit-card me-1"></i>Paiement sécurisé</span>
+                                    <span><i class="bi bi-credit-card me-1"></i>Paiement sÃ©curisÃ©</span>
                                 </div>
                             </div>
                         </div>
@@ -116,17 +120,17 @@
         <div class="carousel-item">
             <section class="hero-modern animate-fade-in" style="background-image:
                     linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(14,165,233,0.35) 100%),
-                    url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1600&q=80');">
+                    url('/images/backgrounds/slide-two.jpg');">
                 <div class="container py-5">
                     <div class="row align-items-center">
                         <div class="col-lg-6">
                             <div class="hero-content" style="max-width:560px;">
                                 <div class="hero-badge"><i class="bi bi-shop"></i> <span>Nouvelles collections</span></div>
                                 <h1>Inspirez votre style</h1>
-                                <p class="hero-desc">Découvrez nos dernières pièces tendance pour toutes les occasions.</p>
+                                <p class="hero-desc">DÃ©couvrez nos derniÃ¨res piÃ¨ces tendance pour toutes les occasions.</p>
                                 <div class="mt-4 d-flex flex-wrap gap-3">
-                                    <a href="#nouveautes" class="btn btn-modern text-white">Voir les nouveautés</a>
-                                    <a href="#categories" class="btn btn-outline-light">Choisir une catégorie</a>
+                                    <a href="#nouveautes" class="btn btn-modern text-white">Voir les nouveautÃ©s</a>
+                                    <a href="#categories" class="btn btn-outline-light">Choisir une catÃ©gorie</a>
                                 </div>
                             </div>
                         </div>
@@ -137,16 +141,16 @@
         <div class="carousel-item">
             <section class="hero-modern animate-fade-in" style="background-image:
                     linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(14,165,233,0.35) 100%),
-                    url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80');">
+                    url('/images/backgrounds/slide-three.jpg');">
                 <div class="container py-5">
                     <div class="row align-items-center">
                         <div class="col-lg-6">
                             <div class="hero-content" style="max-width:560px;">
-                                <div class="hero-badge"><i class="bi bi-shop"></i> <span>Accessoires & détails</span></div>
-                                <h1>Complétez votre look</h1>
+                                <div class="hero-badge"><i class="bi bi-shop"></i> <span>Accessoires & dÃ©tails</span></div>
+                                <h1>ComplÃ©tez votre look</h1>
                                 <p class="hero-desc">Montres, ceintures, sacs et plus encore pour sublimer vos tenues.</p>
                                 <div class="mt-4 d-flex flex-wrap gap-3">
-                                    <a href="#categories" class="btn btn-modern text-white">Voir les catégories</a>
+                                    <a href="#categories" class="btn btn-modern text-white">Voir les catÃ©gories</a>
                                     <a href="/commandes" class="btn btn-outline-light">Mon panier</a>
                                 </div>
                             </div>
@@ -158,16 +162,16 @@
         <div class="carousel-item">
             <section class="hero-modern animate-fade-in" style="background-image:
                     linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(14,165,233,0.35) 100%),
-                    url('https://images.unsplash.com/photo-1528701800489-20be3c30c1d5?auto=format&fit=crop&w=1600&q=80');">
+                    url('/images/backgrounds/slide-four.jpg');">
                 <div class="container py-5">
                     <div class="row align-items-center">
                         <div class="col-lg-6">
                             <div class="hero-content" style="max-width:560px;">
-                                <div class="hero-badge"><i class="bi bi-shop"></i> <span>Magasin de vêtements</span></div>
-                                <h1>Ambiance boutique réelle</h1>
-                                <p class="hero-desc">Un aperçu de votre univers, avec nos pièces soigneusement sélectionnées.</p>
+                                <div class="hero-badge"><i class="bi bi-shop"></i> <span>Magasin de vÃªtements</span></div>
+                                <h1>Ambiance boutique rÃ©elle</h1>
+                                <p class="hero-desc">Un aperÃ§u de votre univers, avec nos piÃ¨ces soigneusement sÃ©lectionnÃ©es.</p>
                                 <div class="mt-4 d-flex flex-wrap gap-3">
-                                    <a href="#nouveautes" class="btn btn-modern text-white">Découvrir</a>
+                                    <a href="#nouveautes" class="btn btn-modern text-white">DÃ©couvrir</a>
                                     <a href="/commandes" class="btn btn-outline-light">Mon panier</a>
                                 </div>
                             </div>
@@ -188,7 +192,7 @@
 </div>
 
 <section class="container py-5 section-with-bg animate-fade-up" id="nouveautes">
-    <h2 class="text-center mb-5 section-title-modern">Nouveautés</h2>
+    <h2 class="text-center mb-5 section-title-modern">NouveautÃ©s</h2>
     <c:if test="${not empty latestProduits}">
         <div class="row g-4">
             <c:forEach var="p" items="${latestProduits}">
@@ -220,7 +224,7 @@
 </section>
 
 <section class="container py-5 section-with-bg-light animate-fade-up" id="categories">
-    <h2 class="text-center mb-5 section-title-modern">Choisissez une catégorie</h2>
+    <h2 class="text-center mb-5 section-title-modern">Choisissez une catÃ©gorie</h2>
     <div class="row g-4" id="categoryList">
         <c:forEach var="cat" items="${categories}">
             <div class="col-12 col-md-4 col-lg-4 animate-fade-up anim-delay-2">
@@ -240,7 +244,7 @@
         </c:forEach>
     </div>
     <c:if test="${empty categories}">
-        <p class="text-center text-muted py-5">Aucune catégorie pour le moment.</p>
+        <p class="text-center text-muted py-5">Aucune catÃ©gorie pour le moment.</p>
     </c:if>
 </section>
 
@@ -249,11 +253,11 @@
     <div class="row text-center g-4">
         <div class="col-md-4 animate-fade-up anim-delay-1">
             <div class="step-num" style="font-size:2.5rem;font-weight:800;color:var(--store-primary);opacity:0.3;line-height:1;">1</div>
-            <p class="mt-2 fw-600">Choisissez une catégorie puis vos articles</p>
+            <p class="mt-2 fw-600">Choisissez une catÃ©gorie puis vos articles</p>
         </div>
         <div class="col-md-4 animate-fade-up anim-delay-2">
             <div class="step-num" style="font-size:2.5rem;font-weight:800;color:var(--store-primary);opacity:0.3;line-height:1;">2</div>
-            <p class="mt-2 fw-600">Ajoutez au panier et indiquez les quantités</p>
+            <p class="mt-2 fw-600">Ajoutez au panier et indiquez les quantitÃ©s</p>
         </div>
         <div class="col-md-4 animate-fade-up anim-delay-3">
             <div class="step-num" style="font-size:2.5rem;font-weight:800;color:var(--store-primary);opacity:0.3;line-height:1;">3</div>
@@ -310,8 +314,8 @@
         <div class="col-lg-6">
             <div class="contact-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0">Écrivez-nous</h5>
-                    <span class="contact-chip"><i class="bi bi-envelope"></i>Réponse rapide</span>
+                    <h5 class="mb-0">Ã‰crivez-nous</h5>
+                    <span class="contact-chip"><i class="bi bi-envelope"></i>RÃ©ponse rapide</span>
                 </div>
                 <form>
                     <div class="row">
@@ -366,11 +370,11 @@
             <!-- Branding -->
             <div class="col-12 col-md-4 col-lg-3">
                 <div class="d-flex align-items-center mb-3">
-                    <div class="me-2 fs-3">🛍️</div>
+                    <div class="me-2 fs-3">ðŸ›ï¸</div>
                     <span class="fw-bold fs-5">Store Semlali</span>
                 </div>
                 <p class="text-white-50 small mb-0">
-                    Mode et style à votre portée. Qualité et prix doux.
+                    Mode et style Ã  votre portÃ©e. QualitÃ© et prix doux.
                 </p>
             </div>
 
@@ -379,8 +383,8 @@
                 <h6 class="fw-semibold mb-3">Navigation</h6>
                 <ul class="list-unstyled small text-white-50">
                     <li class="mb-2"><a href="/home" class="text-decoration-none text-white-50 hover-footer-link">Accueil</a></li>
-                    <li class="mb-2"><a href="#nouveautes" class="text-decoration-none text-white-50 hover-footer-link">Nouveautés</a></li>
-                    <li class="mb-2"><a href="#categories" class="text-decoration-none text-white-50 hover-footer-link">Catégories</a></li>
+                    <li class="mb-2"><a href="#nouveautes" class="text-decoration-none text-white-50 hover-footer-link">NouveautÃ©s</a></li>
+                    <li class="mb-2"><a href="#categories" class="text-decoration-none text-white-50 hover-footer-link">CatÃ©gories</a></li>
                     <li class="mb-2"><a href="/commandes" class="text-decoration-none text-white-50 hover-footer-link">Mon panier</a></li>
                 </ul>
             </div>
@@ -392,7 +396,7 @@
                     <li class="mb-2"><a href="#contact" class="text-decoration-none text-white-50 hover-footer-link">Contact</a></li>
                     <li class="mb-2"><span class="d-block">Livraison disponible</span></li>
                     <li class="mb-2"><span class="d-block">Retours sur demande</span></li>
-                    <li class="mb-2"><span class="d-block">FAQ bientôt disponible</span></li>
+                    <li class="mb-2"><span class="d-block">FAQ bientÃ´t disponible</span></li>
                 </ul>
             </div>
 
@@ -417,12 +421,13 @@
         </div>
 
         <div class="border-top border-white-10 mt-4 pt-3 text-center text-white-50 small">
-            &copy; 2026 Store Semlali. Tous droits réservés.
+            &copy; 2026 Store Semlali. Tous droits rÃ©servÃ©s.
         </div>
     </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
+

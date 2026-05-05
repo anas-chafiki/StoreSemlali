@@ -7,9 +7,8 @@
 <head>
     <title><c:out value="${produit.name}" default="Produit"/> - Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>
         .main-img{ border-radius:var(--radius-lg); max-height:480px; object-fit:cover; width:100%; box-shadow:var(--shadow-md); }
@@ -29,7 +28,7 @@
         <div class="navbar-nav ms-auto">
             <a class="nav-link" href="/home">Accueil</a>
             <c:if test="${produit.categorieId != null}">
-                <a class="nav-link" href="<c:url value='/categorie?id=${produit.categorieId}'/>"><c:out value="${produit.categorieName}" default="Catégorie"/></a>
+                <a class="nav-link" href="<c:url value='/categorie?id=${produit.categorieId}'/>"><c:out value="${produit.categorieName}" default="CatÃ©gorie"/></a>
             </c:if>
             <a class="nav-link" href="/commandes">Mon panier</a>
         </div>
@@ -41,7 +40,7 @@
         <ol class="breadcrumb breadcrumb-modern">
             <li class="breadcrumb-item"><a href="/home">Accueil</a></li>
             <c:if test="${produit.categorieId != null}">
-                <li class="breadcrumb-item"><a href="<c:url value='/categorie?id=${produit.categorieId}'/>"><c:out value="${produit.categorieName}" default="Catégorie"/></a></li>
+                <li class="breadcrumb-item"><a href="<c:url value='/categorie?id=${produit.categorieId}'/>"><c:out value="${produit.categorieName}" default="CatÃ©gorie"/></a></li>
             </c:if>
             <li class="breadcrumb-item active"><c:out value="${produit.name}" default="Produit"/></li>
         </ol>
@@ -85,14 +84,15 @@
                         <i class="bi bi-star-fill ${(noteMoyenneArrondie != null && i <= noteMoyenneArrondie) ? 'star' : 'star empty'}"></i>
                     </c:forEach>
                 </span>
-                <span class="ms-2 text-muted">(<fmt:formatNumber value="${noteMoyenne}" maxFractionDigits="1" groupingUsed="false"/> / 5 — ${fn:length(avisList)} avis)</span>
+                <span class="ms-2 text-muted">(<fmt:formatNumber value="${noteMoyenne}" maxFractionDigits="1" groupingUsed="false"/> / 5 â€” ${fn:length(avisList)} avis)</span>
             </div>
 
             <form method="post" action="/commande" class="mb-4">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                 <input type="hidden" name="produitId" value="${produit.id}">
                 <div class="row g-2 align-items-end">
                     <div class="col-auto">
-                        <label class="form-label small mb-0">Quantité</label>
+                        <label class="form-label small mb-0">QuantitÃ©</label>
                         <input type="number" name="quantite" class="form-control" min="1" value="1" style="width:90px;">
                     </div>
                     <div class="col-auto">
@@ -104,22 +104,23 @@
         </div>
     </div>
 
-    <%-- Commentaires des utilisateurs (nom + commentaire associés au produit) --%>
+    <%-- Commentaires des utilisateurs (nom + commentaire associÃ©s au produit) --%>
     <hr class="my-5">
     <h2 id="avis" class="mb-4">Avis et commentaires</h2>
-    <p class="text-muted mb-4">Les commentaires ci-dessous sont associés à ce produit et affichent le nom de l'utilisateur.</p>
+    <p class="text-muted mb-4">Les commentaires ci-dessous sont associÃ©s Ã  ce produit et affichent le nom de l'utilisateur.</p>
 
     <c:if test="${param.error == 'note'}">
-        <div class="alert alert-warning">Veuillez choisir une note entre 1 et 5 étoiles.</div>
+        <div class="alert alert-warning">Veuillez choisir une note entre 1 et 5 Ã©toiles.</div>
     </c:if>
     <c:if test="${avisAjoute == true}">
-        <div class="alert alert-success alert-dismissible fade show">Votre avis a bien été publié. Merci&nbsp;!</div>
+        <div class="alert alert-success alert-dismissible fade show">Votre avis a bien Ã©tÃ© publiÃ©. Merci&nbsp;!</div>
     </c:if>
 
     <div class="card mb-4">
         <div class="card-body">
             <h5 class="card-title mb-3">Laisser un avis</h5>
             <form method="post" action="/avis/add" id="formAvis">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                 <input type="hidden" name="produitId" value="${produit.id}">
                 <div class="mb-3">
                     <label class="form-label fw-bold">Votre note <span class="text-danger">*</span></label>
@@ -127,12 +128,12 @@
                         <c:forEach begin="1" end="5" var="i">
                             <label class="mb-0 me-1 cursor-pointer">
                                 <input type="radio" name="note" value="${i}" required class="d-none" data-star="${i}">
-                                <span class="star-display" data-value="${i}" title="${i} étoile(s)"><i class="bi bi-star fs-2"></i></span>
+                                <span class="star-display" data-value="${i}" title="${i} Ã©toile(s)"><i class="bi bi-star fs-2"></i></span>
                             </label>
                         </c:forEach>
                         <span class="ms-2 small text-muted" id="starLabel">Cliquez pour choisir</span>
                     </div>
-                    <p class="small text-muted mt-1 mb-0">La note en étoiles est obligatoire.</p>
+                    <p class="small text-muted mt-1 mb-0">La note en Ã©toiles est obligatoire.</p>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Commentaire (optionnel)</label>
@@ -141,7 +142,7 @@
                 <c:if test="${empty user}">
                     <div class="mb-3">
                         <label class="form-label">Votre nom (optionnel)</label>
-                        <input type="text" name="auteurNom" class="form-control" placeholder="Nom affiché avec l'avis" maxlength="100">
+                        <input type="text" name="auteurNom" class="form-control" placeholder="Nom affichÃ© avec l'avis" maxlength="100">
                     </div>
                 </c:if>
                 <button type="submit" class="btn btn-primary">Publier l'avis</button>
@@ -174,12 +175,12 @@
         </c:forEach>
     </div>
     <c:if test="${empty avisList}">
-        <p class="text-muted">Aucun avis pour le moment. Soyez le premier à donner votre avis !</p>
+        <p class="text-muted">Aucun avis pour le moment. Soyez le premier Ã  donner votre avis !</p>
     </c:if>
     <hr class="my-5">
 
     <c:if test="${not empty recoProduits}">
-        <h2 class="mb-4">Nos clients ont aussi regardé</h2>
+        <h2 class="mb-4">Nos clients ont aussi regardÃ©</h2>
         <div class="row g-4">
             <c:forEach var="p" items="${recoProduits}">
                 <div class="col-6 col-md-4 col-lg-2">
@@ -226,7 +227,7 @@
                     icon.className = 'bi ' + (v <= selected ? 'bi-star-fill text-warning' : 'bi-star text-secondary');
                 }
             });
-            if (starLabel) starLabel.textContent = selected ? selected + ' étoile(s)' : 'Cliquez pour choisir';
+            if (starLabel) starLabel.textContent = selected ? selected + ' Ã©toile(s)' : 'Cliquez pour choisir';
         }
         stars.forEach(function(s){
             s.addEventListener('click', function(){
@@ -241,6 +242,7 @@
     }
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

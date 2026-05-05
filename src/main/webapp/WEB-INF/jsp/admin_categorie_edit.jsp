@@ -3,10 +3,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Modifier la catégorie | Store Semlali</title>
+    <title>Modifier la catÃ©gorie | Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>.img-prev { max-width:160px; height:120px; object-fit:cover; border-radius:10px; }</style>
 </head>
@@ -14,7 +14,7 @@
 <nav class="navbar navbar-dark admin-navbar-modern">
     <div class="container-fluid">
         <a class="navbar-brand text-white" href="/home">Store Semlali <span class="badge bg-warning text-dark ms-2">Admin</span></a>
-        <a href="/admin/categories" class="btn btn-sm btn-outline-light">Retour aux catégories</a>
+        <a href="/admin/categories" class="btn btn-sm btn-outline-light">Retour aux catÃ©gories</a>
     </div>
 </nav>
 <div class="admin-layout">
@@ -23,14 +23,15 @@
             <li class="nav-item"><a class="nav-link" href="/admin/clients"><i class="bi bi-people me-2"></i>Clients</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/commandes"><i class="bi bi-bag-check me-2"></i>Commandes</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/catalogue"><i class="bi bi-grid me-2"></i>Catalogue</a></li>
-            <li class="nav-item"><a class="nav-link active" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>Catégories</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>CatÃ©gories</a></li>
         </ul>
     </div>
     <div class="admin-content-modern flex-grow-1">
-        <h2 class="mb-4 fw-bold">Modifier la catégorie</h2>
+        <h2 class="mb-4 fw-bold">Modifier la catÃ©gorie</h2>
         <div class="admin-card-modern">
             <div class="card-body">
                 <form action="/admin/categorie/update" method="post" enctype="multipart/form-data" class="row g-3">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                     <input type="hidden" name="id" value="${categorie.id}">
                     <div class="col-md-6">
                         <label class="form-label">Nom</label>
@@ -60,6 +61,7 @@
         </div>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

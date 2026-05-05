@@ -5,8 +5,8 @@
 <head>
     <title>Modifier le produit | Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>.img-prev { max-width:120px; height:90px; object-fit:cover; border-radius:8px; }</style>
 </head>
@@ -23,7 +23,7 @@
             <li class="nav-item"><a class="nav-link" href="/admin/clients"><i class="bi bi-people me-2"></i>Clients</a></li>
             <li class="nav-item"><a class="nav-link" href="/admin/commandes"><i class="bi bi-bag-check me-2"></i>Commandes</a></li>
             <li class="nav-item"><a class="nav-link active" href="/admin/catalogue"><i class="bi bi-grid me-2"></i>Catalogue</a></li>
-            <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>Catégories</a></li>
+            <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-folder2 me-2"></i>CatÃ©gories</a></li>
         </ul>
     </div>
     <div class="admin-content-modern flex-grow-1">
@@ -32,12 +32,13 @@
             <div class="alert alert-warning alert-dismissible fade show" role="alert">Prix invalide. Utilisez un nombre (ex: 99.99). <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
         </c:if>
         <c:if test="${param.error == 'update'}">
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">Erreur lors de l'enregistrement (vérifiez le prix et la taille des images). En cas d'erreur 413, privilégiez les <strong>URL</strong> d'images au lieu du téléchargement de fichiers. <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">Erreur lors de l'enregistrement (vÃ©rifiez le prix et la taille des images). En cas d'erreur 413, privilÃ©giez les <strong>URL</strong> d'images au lieu du tÃ©lÃ©chargement de fichiers. <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
         </c:if>
         <p class="text-muted small">Pour modifier les images sans erreur 413 : utilisez les champs <strong>URL</strong> (laisser les fichiers vides).</p>
         <div class="admin-card-modern">
             <div class="card-body">
                 <form action="/admin/produit/update" method="post" enctype="multipart/form-data" class="row g-3">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                     <input type="hidden" name="id" value="${produit.id}">
 
                     <div class="col-md-4">
@@ -49,9 +50,9 @@
                         <input type="number" step="0.01" name="price" class="form-control" value="${produit.price}" required>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Catégorie</label>
+                        <label class="form-label">CatÃ©gorie</label>
                         <select name="categorieId" class="form-select">
-                            <option value="">— Aucune —</option>
+                            <option value="">â€” Aucune â€”</option>
                             <c:forEach items="${categories}" var="c">
                                 <option value="${c.id}" ${produit.categorie != null && produit.categorie.id == c.id ? 'selected' : ''}>${c.name}</option>
                             </c:forEach>
@@ -101,6 +102,7 @@
         </div>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

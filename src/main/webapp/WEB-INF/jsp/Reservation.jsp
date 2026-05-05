@@ -3,10 +3,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Réservation</title>
+    <title>RÃ©servation</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
     <style>
         .reservation-title-modern { position: relative; display: inline-block; }
@@ -35,7 +35,7 @@
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;">${notificationCount > 99 ? '99+' : notificationCount}</span>
             </c:if>
         </a>
-        <a href="/commandes" class="btn btn-sm btn-modern-outline">← Retour aux commandes</a>
+        <a href="/commandes" class="btn btn-sm btn-modern-outline">â† Retour aux commandes</a>
     </div>
 
     <h2 class="text-center mb-4 reservation-title-modern">Validation de la commande</h2>
@@ -43,6 +43,7 @@
     <div class="admin-card-modern p-4">
 
         <form action="/reservation" method="post">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 
             <div class="alert alert-info mb-4">
                 Indiquez votre adresse de livraison. Pour toute question, contactez-nous sur WhatsApp au
@@ -60,7 +61,7 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Téléphone</label>
+                <label class="form-label">TÃ©lÃ©phone</label>
                 <input type="text" name="telephone" class="form-control" placeholder="+212 6 XX XX XX XX" required>
             </div>
 
@@ -72,10 +73,10 @@
             </div>
 
             <div class="mb-3 official-info p-3">
-                <h5 class="mb-2">Récapitulatif de votre commande</h5>
+                <h5 class="mb-2">RÃ©capitulatif de votre commande</h5>
                 <ul class="list-unstyled mb-0">
                     <c:forEach var="commande" items="${commandes}">
-                        <li>${commande.quantity} × ${commande.produitName} &mdash; ${commande.total} DH</li>
+                        <li>${commande.quantity} Ã— ${commande.produitName} &mdash; ${commande.total} DH</li>
                     </c:forEach>
                 </ul>
                 <hr>
@@ -96,3 +97,4 @@
 
 </body>
 </html>
+

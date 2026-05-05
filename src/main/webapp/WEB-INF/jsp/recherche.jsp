@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
@@ -6,9 +6,8 @@
 <head>
     <title>Recherche - Store Semlali</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/font/bootstrap-icons.css">
     <link href="${pageContext.request.contextPath}/css/modern.css" rel="stylesheet">
 </head>
 <body>
@@ -43,14 +42,14 @@
         </ol>
     </nav>
 
-    <h1 class="mb-3 fw-bold">Résultats pour "<c:out value="${query}"/>"</h1>
+    <h1 class="mb-3 fw-bold">RÃ©sultats pour "<c:out value="${query}"/>"</h1>
     <p class="text-muted mb-4">
         <c:choose>
             <c:when test="${not empty resultats}">
-                ${fn:length(resultats)} produit(s) trouvé(s).
+                ${fn:length(resultats)} produit(s) trouvÃ©(s).
             </c:when>
             <c:otherwise>
-                Aucun produit ne correspond à votre recherche. Essayez un autre mot-clé (ex: robe, veste...).
+                Aucun produit ne correspond Ã  votre recherche. Essayez un autre mot-clÃ© (ex: robe, veste...).
             </c:otherwise>
         </c:choose>
     </p>
@@ -74,7 +73,7 @@
                                 </c:if>
                             </p>
                             <p class="mb-3 fw-bold text-store-primary">${p.price} DH</p>
-                            <span class="mt-auto btn btn-modern-outline btn-sm">Voir le détail</span>
+                            <span class="mt-auto btn btn-modern-outline btn-sm">Voir le dÃ©tail</span>
                         </div>
                     </a>
                 </div>
@@ -83,7 +82,8 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
 
