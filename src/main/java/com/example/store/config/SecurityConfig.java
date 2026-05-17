@@ -14,8 +14,10 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 // Keep current app flow (session handled in controllers) but enforce CSRF tokens on state-changing requests.
-                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
-                .csrf(Customizer.withDefaults())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        .anyRequest().permitAll())
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/actuator/**"))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable);
